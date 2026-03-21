@@ -1,0 +1,47 @@
+<div class="w-full max-w-xl mx-auto">
+  <div class="text-center mb-10">
+    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">FTC Pricing Compliance Check</h1>
+    <p class="font-mono text-sm text-[#f0ebe2]/50 max-w-md mx-auto leading-relaxed">
+      Enter your dealership website to scan vehicle listings for FTC Act Section 5 pricing violations.
+    </p>
+  </div>
+
+  <%= form_with url: audits_path, method: :post, class: "space-y-5" do |f| %>
+    <div>
+      <label class="block font-mono text-xs text-[#f0ebe2]/50 mb-1.5 uppercase tracking-wider">Dealer Name</label>
+      <%= f.text_field :dealer_name,
+        placeholder: "Sunrise Toyota",
+        required: true,
+        class: "w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-[#f0ebe2] placeholder-[#f0ebe2]/20 font-mono text-sm focus:outline-none focus:border-white/25 focus:ring-1 focus:ring-white/10 transition" %>
+    </div>
+
+    <div>
+      <label class="block font-mono text-xs text-[#f0ebe2]/50 mb-1.5 uppercase tracking-wider">Website Domain</label>
+      <%= f.text_field :domain,
+        placeholder: "sunrisetoyota.com",
+        required: true,
+        class: "w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-[#f0ebe2] placeholder-[#f0ebe2]/20 font-mono text-sm focus:outline-none focus:border-white/25 focus:ring-1 focus:ring-white/10 transition" %>
+      <p class="font-mono text-xs text-[#f0ebe2]/30 mt-1">Just the domain — we'll handle the rest</p>
+    </div>
+
+    <div>
+      <label class="block font-mono text-xs text-[#f0ebe2]/50 mb-1.5 uppercase tracking-wider">Email</label>
+      <%= f.email_field :email,
+        placeholder: "compliance@sunrisetoyota.com",
+        required: true,
+        class: "w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-[#f0ebe2] placeholder-[#f0ebe2]/20 font-mono text-sm focus:outline-none focus:border-white/25 focus:ring-1 focus:ring-white/10 transition" %>
+      <p class="font-mono text-xs text-[#f0ebe2]/30 mt-1">We'll send the report here when it's ready</p>
+    </div>
+
+    <div class="pt-2">
+      <%= f.submit "Start Compliance Audit",
+        class: "w-full bg-[#f0ebe2] text-[#080808] font-semibold text-sm py-3 px-6 rounded-lg hover:bg-[#f0ebe2]/90 transition cursor-pointer" %>
+    </div>
+  <% end %>
+
+  <div class="mt-8 p-4 rounded-lg bg-white/[0.02] border border-white/5">
+    <p class="font-mono text-xs text-[#f0ebe2]/30 leading-relaxed">
+      This tool scans your vehicle detail pages for potential FTC Act Section 5 pricing violations based on the March 2026 warning letters to 97 auto dealer groups. It checks for missing required fees, conditional discounts, financing conditions, and more.
+    </p>
+  </div>
+</div>

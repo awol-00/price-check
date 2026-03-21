@@ -1,0 +1,88 @@
+<% if audit.status == "complete" %>
+  <!-- Summary -->
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-10">
+    <div class="bg-white/[0.03] border border-white/5 rounded-xl p-4 text-center">
+      <div class="font-mono text-2xl font-bold text-[#f0ebe2]"><%= audit.audit_results.count %></div>
+      <div class="font-mono text-xs text-[#f0ebe2]/40 mt-1">Total Checked</div>
+    </div>
+    <div class="bg-emerald-500/5 border border-emerald-500/15 rounded-xl p-4 text-center">
+      <div class="font-mono text-2xl font-bold text-emerald-400"><%= audit.clean_count %></div>
+      <div class="font-mono text-xs text-emerald-400/60 mt-1">Clean</div>
+    </div>
+    <div class="bg-amber-500/5 border border-amber-500/15 rounded-xl p-4 text-center">
+      <div class="font-mono text-2xl font-bold text-amber-400"><%= audit.warning_count %></div>
+      <div class="font-mono text-xs text-amber-400/60 mt-1">Warnings</div>
+    </div>
+    <div class="bg-red-500/5 border border-red-500/15 rounded-xl p-4 text-center">
+      <div class="font-mono text-2xl font-bold text-red-400"><%= audit.flagged_count %></div>
+      <div class="font-mono text-xs text-red-400/60 mt-1">Flagged</div>
+    </div>
+    <div class="col-span-2 sm:col-span-1 bg-white/[0.03] border border-white/5 rounded-xl p-4 text-center">
+      <div class="font-mono text-2xl font-bold text-[#f0ebe2]"><%= audit.compliance_score %>%</div>
+      <div class="font-mono text-xs text-[#f0ebe2]/40 mt-1">Score</div>
+    </div>
+  </div>
+
+  <!-- Flagged Vehicles -->
+  <% flagged = audit.audit_results.where(status: "flagged").order(:created_at) %>
+  <% if flagged.any? %>
+    <div class="mb-8">
+      <h2 class="font-mono text-sm font-semibold text-red-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-red-400"></span>
+        Flagged Vehicles (<%= flagged.count %>)
+      </h2>
+      <div class="space-y-3">
+        <% flagged.each do |result| %>
+          <%= render "audits/result_card", result: result, color: "red" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Warnings -->
+  <% warnings = audit.audit_results.where(status: "warning").order(:created_at) %>
+  <% if warnings.any? %>
+    <div class="mb-8">
+      <h2 class="font-mono text-sm font-semibold text-amber-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        Warnings (<%= warnings.count %>)
+      </h2>
+      <div class="space-y-3">
+        <% warnings.each do |result| %>
+          <%= render "audits/result_card", result: result, color: "amber" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Clean Vehicles (collapsed by default) -->
+  <% clean = audit.audit_results.where(status: "clean").order(:created_at) %>
+  <% if clean.any? %>
+    <div class="mb-8">
+      <details>
+        <summary class="font-mono text-sm font-semibold text-emerald-400 uppercase tracking-wider mb-4 flex items-center gap-2 cursor-pointer list-none">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Clean Vehicles (<%= clean.count %>) — Click to expand
+        </summary>
+        <div class="space-y-2 mt-4">
+          <% clean.each do |result| %>
+            <div class="bg-emerald-500/[0.03] border border-emerald-500/10 rounded-lg px-4 py-3 flex items-center justify-between gap-3">
+              <span class="font-mono text-sm text-[#f0ebe2]/70 truncate"><%= result.vehicle_title %></span>
+              <a href="<%= result.url %>" target="_blank" rel="noopener noreferrer"
+                 class="font-mono text-xs text-emerald-400/60 hover:text-emerald-400 transition shrink-0">
+                View Page &rarr;
+              </a>
+            </div>
+          <% end %>
+        </div>
+      </details>
+    </div>
+  <% end %>
+
+  <!-- Disclaimer -->
+  <div class="mt-12 p-4 rounded-lg bg-white/[0.02] border border-white/5">
+    <p class="font-mono text-xs text-[#f0ebe2]/30 leading-relaxed">
+      This report is for internal compliance review only. It is not legal advice and does not certify FTC compliance. Consult qualified legal counsel for definitive compliance guidance.
+    </p>
+  </div>
+<% end %>

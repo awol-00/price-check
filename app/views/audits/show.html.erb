@@ -1,0 +1,17 @@
+<div class="w-full">
+  <%= turbo_stream_from "audit_#{@audit.id}" %>
+
+  <div class="mb-8" id="audit_header">
+    <%= render "audits/header", audit: @audit %>
+  </div>
+
+  <div id="audit_progress">
+    <%= render "audits/progress", audit: @audit %>
+  </div>
+
+  <div id="audit_report">
+    <% if @audit.status == "complete" %>
+      <%= render "audits/report", audit: @audit %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <title><%= content_for(:title) || "PriceCheck — FTC Compliance Checker" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="PriceCheck">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-[#080808] text-[#f0ebe2] min-h-screen antialiased">
+    <header class="border-b border-white/5 px-4 sm:px-6 py-4">
+      <div class="max-w-5xl mx-auto flex items-center justify-between">
+        <%= link_to root_path, class: "flex items-center gap-2 hover:opacity-80 transition-opacity" do %>
+          <span class="font-mono text-sm font-semibold tracking-tight text-[#f0ebe2]">PriceCheck</span>
+        <% end %>
+        <span class="font-mono text-xs text-[#f0ebe2]/40">FTC Compliance Checker</span>
+      </div>
+    </header>
+
+    <% if flash[:notice] %>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 mt-4">
+        <div class="bg-amber-500/10 border border-amber-500/20 rounded-lg px-4 py-3 font-mono text-sm text-amber-400">
+          <%= flash[:notice] %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 mt-4">
+        <div class="bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3 font-mono text-sm text-red-400">
+          <%= flash[:alert] %>
+        </div>
+      </div>
+    <% end %>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <%= yield %>
+    </main>
+
+    <footer class="border-t border-white/5 px-4 sm:px-6 py-6 mt-12">
+      <div class="max-w-5xl mx-auto text-center">
+        <p class="font-mono text-xs text-[#f0ebe2]/30">PriceCheck is for internal compliance review only. Not legal advice.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+<div class="flex items-center gap-3 mb-1">
+  <h1 class="text-xl sm:text-2xl font-bold tracking-tight"><%= audit.dealer_name %></h1>
+  <span class="font-mono text-xs px-2 py-0.5 rounded-full
+    <%= case audit.status
+        when 'complete' then 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+        when 'running' then 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
+        when 'failed' then 'bg-red-500/10 text-red-400 border border-red-500/20'
+        else 'bg-white/5 text-[#f0ebe2]/40 border border-white/10'
+        end %>">
+    <%= audit.status %>
+  </span>
+</div>
+<p class="font-mono text-sm text-[#f0ebe2]/40"><%= audit.base_url %></p>
